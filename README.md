@@ -11,10 +11,13 @@ A lightweight full-stack URL shortener built with **Node.js**, **Express.js**, a
 
 ## Project Structure
 
-```text
+``text
 url-shortener/
 ├── public/
 │   └── index.html
 ├── server.js
 ├── package.json
 └── .gitignore
+
+#Live deploy
+https://url-shortener-3ich.onrender.com
