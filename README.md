@@ -1,22 +1,20 @@
 # URL Shortener
 
-A simple URL shortener built with Node.js and Express. It provides an API to create short links, redirect to the original URL, and view click statistics.
+A lightweight full-stack URL shortener built with **Node.js**, **Express.js**, and a plain **HTML/CSS/JS** frontend served directly by the backend. It supports link shortening, `302` redirect tracking, one-click clipboard copy, and click analytics.
 
-## Requirements
+## Features
 
-- [Node.js](https://nodejs.org/)
+- **Browser UI (`public/index.html`)**: Paste a URL, generate a short link, copy it with one click, and view inline error feedback without page reloads.
+- **URL Shortening (`POST /api/shorten`)**: Normalizes missing `http://`/`https://` schemes, generates collision-checked 6-character hex short codes via `crypto.randomBytes`, and returns the full `shortUrl`.
+- **Click-Tracked Redirects (`GET /:shortCode`)**: Increments the click counter and issues a `302` temporary redirect so repeat visits still pass through the server.
+- **Analytics Endpoints**: Inspect individual link stats (`GET /api/stats/:shortCode`) or list all stored links (`GET /api/urls`).
 
-## Run locally
+## Project Structure
 
-From the project folder, run:
-
-`bash
-npm install
-node server.js
-
-## Send a POST request to /api/shorten with a longUrl:
-  curl -X POST http://localhost:3000/api/shorten \
-  -H "Content-Type: application/json" \
-  -d "{\"longUrl\":\"https://example.com\"}"
-
-## Open the returned short URL in a browser to redirect to the original URL.
+```text
+url-shortener/
+├── public/
+│   └── index.html
+├── server.js
+├── package.json
+└── .gitignore
